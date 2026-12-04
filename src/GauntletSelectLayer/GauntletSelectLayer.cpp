@@ -22,7 +22,7 @@
 #else
 #include <alphalaneous.alphas-ui-pack/include/API.hpp>
 #endif
-#include <argon/argon.hpp>
+#include <dankmeme.argon/argon.hpp>
 #include <cctype>
 
 using namespace geode::prelude;

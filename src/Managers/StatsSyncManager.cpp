@@ -1,7 +1,7 @@
 #include "StatsSyncManager.hpp"
 #include "../APIs/StatsAPI.hpp"
 #include "../Data/CustomGauntletManager.hpp"
-#include <argon/argon.hpp>
+#include <dankmeme.argon/argon.hpp>
 
 StatsSyncManager* StatsSyncManager::get() {
     static StatsSyncManager instance;

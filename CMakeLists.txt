@@ -40,8 +40,7 @@ endif()
 
 add_subdirectory($ENV{GEODE_SDK} ${CMAKE_CURRENT_BINARY_DIR}/geode)
 
-CPMAddPackage("gh:GlobedGD/argon#main")
-target_link_libraries(${PROJECT_NAME} argon)
+# argon is a Geode mod dependency now (dankmeme.argon, see mod.json)
 
 CPMAddPackage("gh:dankmeme01/cue#ba0c024")
 target_link_libraries(${PROJECT_NAME} cue)
