@@ -5,6 +5,10 @@
 #include "Geode/cocos/actions/CCActionInterval.h"
 #include "ccTypes.h"
 #include <Geode/binding/RewardUnlockLayer.hpp>
+#include <vector>
+#include <unordered_map>
+#include <algorithm>
+#include <string>
 #include <Geode/binding/RewardsPage.hpp>
 #include <Geode/modify/GJChestSprite.hpp>
 #include "../Hooks/CurrencyRewardLayer/CurrencyRewardLayer.hpp"

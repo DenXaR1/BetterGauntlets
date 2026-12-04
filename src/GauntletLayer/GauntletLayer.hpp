@@ -1,6 +1,9 @@
 #pragma once
 
 #include <Geode/Geode.hpp>
+#include <vector>
+#include <string>
+#include <Geode/utils/async.hpp>
 #include <Geode/utils/web.hpp>
 #include "../GauntletInfo/GauntletInfo.hpp"
 

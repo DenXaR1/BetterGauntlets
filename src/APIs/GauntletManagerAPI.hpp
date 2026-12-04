@@ -1,6 +1,21 @@
 #pragma once
 #include <Geode/Geode.hpp>
+#include <array>
 #include <Geode/utils/web.hpp>
+#include <Geode/utils/file.hpp>
+
+#include <string>
+
+// asp::fs::Path helpers (extension()/filename() APIs differ from std::filesystem, so keep to plain strings)
+inline std::string pathToStdString(asp::fs::Path const& path) {
+    return std::string(path.string());
+}
+
+inline std::string pathFileName(asp::fs::Path const& path) {
+    std::string full = pathToStdString(path);
+    auto pos = full.find_last_of("/\\");
+    return pos == std::string::npos ? full : full.substr(pos + 1);
+}
 // #include "../Data/CustomGauntletData.hpp"
 
 using namespace geode::prelude;
@@ -47,7 +62,7 @@ public:
     web::WebFuture update(GauntletEditData const& data);
     web::WebFuture remove(int id);
     web::WebFuture setFeatured(int id);
-    web::WebFuture uploadIcon(std::filesystem::path const& path);
+    web::WebFuture uploadIcon(asp::fs::Path const& path);
     web::WebFuture fetchRoles();
 
     bool isLoggedIn() const;

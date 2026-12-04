@@ -1,5 +1,7 @@
 #pragma once
 #include <Geode/Geode.hpp>
+#include <functional>
+#include <Geode/utils/async.hpp>
 #include <Geode/utils/web.hpp>
 #include "../Data/CustomGauntletData.hpp"
 

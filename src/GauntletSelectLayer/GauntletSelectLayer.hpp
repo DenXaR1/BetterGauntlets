@@ -5,6 +5,7 @@
 #include "../Data/CustomGauntletManager.hpp"
 #include "../GauntletLayer/GauntletLayer.hpp"
 #include <Geode/Geode.hpp>
+#include <vector>
 #include <Geode/loader/Event.hpp>
 #include <Geode/utils/web.hpp>
 #include <alphalaneous.alphas-ui-pack/include/API.hpp>

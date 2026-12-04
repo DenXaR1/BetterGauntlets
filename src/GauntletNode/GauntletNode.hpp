@@ -1,6 +1,7 @@
 // GauntletNode.hpp
 #pragma once
 #include <Geode/DefaultInclude.hpp>
+#include <string>
 #include <Geode/modify/GauntletNode.hpp>
 
 class $modify(RedesignedGauntletNode, GauntletNode) {
@@ -9,7 +10,7 @@ struct Fields {
     cocos2d::CCParticleSystemQuad* m_gradientParticles = nullptr;
 };
 public:
-    static gd::string frameForType(GauntletType type);
+    static std::string frameForType(GauntletType type);
     void generateNode();
 
 };

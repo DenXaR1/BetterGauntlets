@@ -1,6 +1,8 @@
 #pragma once
 
 #include <Geode/Geode.hpp>
+#include <vector>
+#include <string>
 
 using namespace geode::prelude;
 

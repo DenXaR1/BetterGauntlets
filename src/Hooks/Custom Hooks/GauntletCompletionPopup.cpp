@@ -3,6 +3,7 @@
 #include "Geode/cocos/actions/CCActionEase.h"
 #include "Geode/cocos/actions/CCActionInterval.h"
 #include <Geode/binding/RewardUnlockLayer.hpp>
+#include <string>
 #include <Geode/binding/RewardsPage.hpp>
 #include <Geode/modify/RewardUnlockLayer.hpp>
 

@@ -5,6 +5,9 @@
 #include "../Hooks/UnreleasedGauntlets/UnreleasedGauntlets.hpp"
 #include "HueLuminanceTo.hpp"
 #include <Geode/Geode.hpp>
+#include <vector>
+#include <algorithm>
+#include <string>
 #include <Geode/binding/CCSpriteWithHue.hpp>
 #include <Geode/binding/DialogObject.hpp>
 #include <Geode/binding/GJGameLevel.hpp>
@@ -329,8 +332,8 @@ void BetterGauntletLayer::editGauntlets() {
     bool hasCompletedLevel =
         GameStatsManager::sharedState()->hasCompletedLevel(levelNode);
     int id = levelNode->m_levelID.value();
-    gd::string name = levelNode->m_levelName;
-    gd::string user = levelNode->m_creatorName;
+    std::string name = levelNode->m_levelName;
+    std::string user = levelNode->m_creatorName;
 
     GJGameLevel *savedLevel =
         GameLevelManager::sharedState()->getSavedGauntletLevel(id);

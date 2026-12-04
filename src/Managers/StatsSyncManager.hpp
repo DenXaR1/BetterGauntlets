@@ -1,5 +1,7 @@
 #pragma once
 #include <Geode/Geode.hpp>
+#include <string>
+#include <Geode/utils/async.hpp>
 #include <Geode/utils/web.hpp>
 #include <functional>
 #include <chrono>

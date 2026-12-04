@@ -2,6 +2,8 @@
 
 #include "DialogIcons.hpp"
 #include <Geode/modify/DialogLayer.hpp>
+#include <vector>
+#include <string>
 #include <unordered_map>
 
 namespace {

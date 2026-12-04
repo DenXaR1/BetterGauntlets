@@ -2,6 +2,9 @@
 #include "../../Data/CustomGauntletManager.hpp"
 #include "Geode/cocos/actions/CCActionInterval.h"
 #include <Geode/binding/RewardUnlockLayer.hpp>
+#include <vector>
+#include <algorithm>
+#include <string>
 
 using namespace geode::prelude;
 

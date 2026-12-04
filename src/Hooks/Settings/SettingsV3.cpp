@@ -1,4 +1,6 @@
 #include <Geode/loader/SettingV3.hpp>
+#include <memory>
+#include <string>
 #include "../../Managers/StatsSyncManager.hpp"
 #include "../../Data/CustomGauntletManager.hpp"
 

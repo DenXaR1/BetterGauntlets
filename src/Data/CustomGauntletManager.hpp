@@ -1,5 +1,9 @@
 #pragma once
 #include <Geode/Geode.hpp>
+#include <vector>
+#include <unordered_map>
+#include <functional>
+#include <string>
 #include <Geode/utils/web.hpp>
 #include <Geode/utils/async.hpp>
 #include "CustomGauntletData.hpp"

@@ -1,5 +1,10 @@
 #pragma once
 #include <Geode/Geode.hpp>
+#include <vector>
+#include <unordered_set>
+#include <functional>
+#include <string>
+#include <utility>
 #include <Geode/utils/web.hpp>
 #include <Geode/utils/async.hpp>
 #include <chrono>

@@ -1,4 +1,5 @@
 #include <Geode/Geode.hpp>
+#include <string>
 #include "GauntletInfo.hpp"
 
 using namespace geode::prelude;

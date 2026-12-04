@@ -1,4 +1,10 @@
 #include <ctime>
+#include <Geode/ui/Label.hpp>
+#include <optional>
+#include <algorithm>
+#include <string>
+#include <Geode/utils/web.hpp>
+#include <Geode/utils/file.hpp>
 #include "GauntletCreatorPopup.hpp"
 #include "../Data/CustomGauntletManager.hpp"
 
@@ -119,7 +125,7 @@ bool GauntletCreatorPopup::init(
     descContainer->setID("description-container");
 
     m_descInput = TextInput::create(350, "Description", "chatFont.fnt");
-    m_descInput->setTextAlign(TextInputAlign::Left);
+    m_descInput->setAlignment(geode::Label::Alignment::Left);
     m_descInput->setCommonFilter(CommonFilter::Any);
 
     auto descLabel = CCLabelBMFont::create("Description", "goldFont.fnt");
@@ -1087,14 +1093,14 @@ void GauntletCreatorPopup::onPickIcon(CCObject*) {
             dirs::getGameDir(),
             {{ "PNG Images", { "*.png" } }}
         }),
-        [this](geode::Result<std::optional<std::filesystem::path>> result) {
+        [this](geode::Result<std::optional<asp::fs::Path>> result) {
             if (!result || !result.unwrap().has_value()) return;
             auto path = result.unwrap().value();
             m_pendingIconPath = path;
 
             queueInMainThread([this, path]() {
                 Notification::create(
-                    fmt::format("Icon selected: {}", path.filename().string()),
+                    fmt::format("Icon selected: {}", pathFileName(path)),
                     NotificationIcon::Success
                 )->show();
 
@@ -1103,8 +1109,8 @@ void GauntletCreatorPopup::onPickIcon(CCObject*) {
                 // auto listMenu = m_GLPreview->getChildByIDRecursive("level-list-menu");
                 // if (!listMenu) return;
 
-                auto previewIcon = CCSprite::create(path.string().c_str());
-                auto previewIconShadow = CCSprite::create(path.string().c_str());
+                auto previewIcon = CCSprite::create(pathToStdString(path).c_str());
+                auto previewIconShadow = CCSprite::create(pathToStdString(path).c_str());
                 if (!previewIcon || !previewIconShadow) return;
 
                 if (auto old = container->getChildByID("preview-icon"))
@@ -1137,7 +1143,7 @@ void GauntletCreatorPopup::onPickIcon(CCObject*) {
                             auto rowNode = static_cast<CCNode*>(rows->objectAtIndex(j));
                             if (!rowNode) continue;
                             if (auto old = rowNode->getChildByID("gauntlet-icon-bg")) old->removeFromParent();
-                            auto slotIcon = CCSprite::create(path.string().c_str());
+                            auto slotIcon = CCSprite::create(pathToStdString(path).c_str());
                             if (!slotIcon) continue;
                             slotIcon->setID("gauntlet-icon-bg");
                             slotIcon->setScale(0.75 * CustomGauntletManager::iconScale());
@@ -1273,7 +1279,7 @@ void GauntletCreatorPopup::onAddLevel(CCObject*) {
     auto glm = GameLevelManager::get();
     glm->m_levelManagerDelegate = this;
 
-    auto searchObj = GJSearchObject::create(SearchType::Type19, gd::string(idStr));
+    auto searchObj = GJSearchObject::create(SearchType::Type19, std::string(idStr));
     m_pendingSearchKey = searchObj->getKey();
     glm->getOnlineLevels(searchObj);
 }

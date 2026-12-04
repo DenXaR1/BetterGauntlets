@@ -1,5 +1,7 @@
 #pragma once
 #include <Geode/Geode.hpp>
+#include <vector>
+#include <string>
 #include <Geode/utils/web.hpp>
 
 using namespace geode::prelude;

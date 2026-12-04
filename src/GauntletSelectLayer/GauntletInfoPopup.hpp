@@ -1,6 +1,8 @@
 #pragma once
 
 #include <Geode/Geode.hpp>
+#include <vector>
+#include <string>
 #include <Geode/ui/MDTextArea.hpp>
 #include "../Managers/PagedPopup.hpp"
 

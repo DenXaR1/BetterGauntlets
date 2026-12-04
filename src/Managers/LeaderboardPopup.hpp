@@ -1,5 +1,8 @@
 #pragma once
 #include <Geode/Geode.hpp>
+#include <vector>
+#include <string>
+#include <Geode/utils/async.hpp>
 #include <Geode/ui/Popup.hpp>
 #include <Geode/utils/web.hpp>
 #include "../APIs/LeaderboardAPI.hpp"

@@ -9,6 +9,10 @@
 #include "../Managers/LeaderboardPopup.hpp"
 #include "GauntletInfoPopup.hpp"
 #include <Geode/Geode.hpp>
+#include <vector>
+#include <algorithm>
+#include <string>
+#include <Geode/utils/web.hpp>
 #include <Geode/Loader.hpp>
 #include <Geode/binding/DialogObject.hpp>
 #include <Geode/ui/Layout.hpp>
