@@ -2,11 +2,14 @@ name: Apply uploaded zip
 
 # Upload a .zip of the project to the repo root (Add file -> Upload files).
 # This workflow unpacks it over the repo, deletes the zip, commits, and starts the build.
+# It also has a "Run workflow" button (Actions tab) to re-run on a zip that's already in the repo.
 # Note: files inside .github/ are NOT applied (GitHub doesn't let workflows edit workflow files).
 
 on:
+  workflow_dispatch:
   push:
-    branches: [main]
+    branches:
+      - '**'
     paths:
       - '*.zip'
 
