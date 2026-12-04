@@ -17,7 +17,11 @@
 #include <Geode/binding/DialogObject.hpp>
 #include <Geode/ui/Layout.hpp>
 #include <Geode/ui/SimpleAxisLayout.hpp>
+#if __has_include(<alphalaneous.alphas-ui-pack/API.hpp>)
+#include <alphalaneous.alphas-ui-pack/API.hpp>
+#else
 #include <alphalaneous.alphas-ui-pack/include/API.hpp>
+#endif
 #include <argon/argon.hpp>
 #include <cctype>
 

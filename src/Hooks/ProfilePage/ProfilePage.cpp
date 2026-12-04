@@ -1,7 +1,11 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/ProfilePage.hpp>
 #include <Geode/utils/web.hpp>
+#if __has_include(<dasshu.badgified/Badgified.hpp>)
+#include <dasshu.badgified/Badgified.hpp>
+#else
 #include <dasshu.badgified/include/Badgified.hpp>
+#endif
 #include "../../APIs/GauntletManagerCache.hpp"
 
 

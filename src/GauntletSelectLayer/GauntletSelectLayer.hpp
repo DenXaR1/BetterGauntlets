@@ -8,7 +8,11 @@
 #include <vector>
 #include <Geode/loader/Event.hpp>
 #include <Geode/utils/web.hpp>
+#if __has_include(<alphalaneous.alphas-ui-pack/API.hpp>)
+#include <alphalaneous.alphas-ui-pack/API.hpp>
+#else
 #include <alphalaneous.alphas-ui-pack/include/API.hpp>
+#endif
 
 
 using namespace geode::prelude;
