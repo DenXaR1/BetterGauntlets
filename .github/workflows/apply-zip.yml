@@ -1,1 +1,72 @@
+name: Apply uploaded zip
 
+# Upload a .zip of the project to the repo root (Add file -> Upload files).
+# This workflow unpacks it over the repo, deletes the zip, commits, and starts the build.
+# Note: files inside .github/ are NOT applied (GitHub doesn't let workflows edit workflow files).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '*.zip'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: apply-zip
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Unpack zip(s) into the repo
+        run: |
+          shopt -s nullglob
+          zips=(*.zip)
+          if [ ${#zips[@]} -eq 0 ]; then
+            echo "No zip found in the repo root"
+            exit 0
+          fi
+          for z in "${zips[@]}"; do
+            echo "Applying $z"
+            tmp=$(mktemp -d)
+            unzip -q -o "$z" -d "$tmp"
+            # If the zip contains a single top-level folder, use its contents
+            entries=("$tmp"/*)
+            if [ ${#entries[@]} -eq 1 ] && [ -d "${entries[0]}" ]; then
+              src="${entries[0]}"
+            else
+              src="$tmp"
+            fi
+            # Skip .git and .github (workflows can't be changed by a workflow)
+            rm -rf "$src/.git" "$src/.github"
+            cp -a "$src"/. ./
+            rm -f "$z"
+          done
+
+      - name: Commit and push
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing changed"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m "Apply uploaded zip"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Start the build
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run multi-platform.yml --ref "${{ github.ref_name }}"
