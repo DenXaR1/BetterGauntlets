@@ -150,7 +150,7 @@ void GauntletManagerPopup::startArgonAuth() {
     int accountID = account.accountId;
 
     m_argonHolder.spawn(
-        argon::startAuth(account),
+        argon::startAuth(),
            [this, accountID](Result<std::string> result) {
             m_loadingCircle->setVisible(false);
 
