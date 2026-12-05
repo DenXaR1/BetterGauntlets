@@ -1,3 +1,4 @@
+#include "../PlatformCompat.hpp"
 #include "CustomGauntletCompletionPopup.hpp"
 #include "GUI/CCControlExtension/CCScale9Sprite.h"
 #include "Geode/cocos/CCDirector.h"
@@ -126,7 +127,9 @@ namespace {
     void playPlaqueSfx() {
         auto FMOD = FMODAudioEngine::get();
         auto sfx = FMOD->playEffect("unlockPath.ogg");
+#ifndef BG_LIMITED_BINDINGS
         FMOD->setChannelVolume(sfx, AudioTargetType::SFXChannel, FMOD->m_sfxVolume);
+#endif
     }
 
     CCFiniteTimeAction* tintFlashAction(ccColor3B color) {

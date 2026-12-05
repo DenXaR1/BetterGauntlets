@@ -1,3 +1,4 @@
+#include "../../PlatformCompat.hpp"
 #include "CurrencyRewardLayer.hpp"
 #include "../../Data/CustomGauntletManager.hpp"
 #include "Geode/cocos/actions/CCActionInterval.h"
@@ -51,7 +52,9 @@ void GRCurrencyRewardLayer::showCrystalReward(CCNode *parent,
   int totalAfter = CustomGauntletManager::get()->getCrystalTotal();
   rewardLayer->m_particlesAdded = false;
   rewardLayer->m_diamonds = 0;
+#ifndef BG_LIMITED_BINDINGS
   rewardLayer->incrementDiamondsCount(totalAfter - rewardAmount);
+#endif
 
   std::string frameName = "GR_crystal_001.png"_spr;
   CCTexture2D *texture = nullptr;
@@ -135,13 +138,17 @@ void GRCurrencyRewardLayer::applyGauntletCurrencyLabels(CurrencyRewardLayer *lay
   if (layer->m_diamondsLabel) {
     int coinTotal = CustomGauntletManager::get()->getCoinTotal();
     layer->m_orbs = 0;
+#ifndef BG_LIMITED_BINDINGS
     layer->incrementCount(coinTotal);
+#endif
   }
 
   if (layer->m_orbsLabel) {
     int crystalTotal = CustomGauntletManager::get()->getCrystalTotal();
     layer->m_diamonds = 0;
+#ifndef BG_LIMITED_BINDINGS
     layer->incrementDiamondsCount(crystalTotal);
+#endif
   }
 }
 

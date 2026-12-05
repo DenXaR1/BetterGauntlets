@@ -1,3 +1,4 @@
+#include "../PlatformCompat.hpp"
 #include "CustomGauntletLayer.hpp"
 #include "../GauntletSelectLayer/GauntletSelectLayer.hpp"
 #include "../Data/CustomGauntletManager.hpp"
@@ -397,7 +398,12 @@ void CustomGauntletLayer::buildLevelButtons(CCArray* levels) {
         levelSpr->setID(fmt::format("gauntlet-{}", i + 1).c_str());
 
         // Sprite PH
+#ifdef BG_LIMITED_BINDINGS
+        std::string unknownIslandFrame = "GR_unknownGauntlet_001.png"_spr;
+        auto islandSpr = CCSpriteWithHue::createWithSpriteFrameName(unknownIslandFrame.c_str());
+#else
         auto islandSpr = CCSpriteWithHue::create("GR_unknownGauntlet_001.png"_spr);
+#endif
         if (!islandSpr) continue; // bundled resource, should never fail to load
         islandSpr->setID(fmt::format("island-{}", i + 1).c_str());
         islandSpr->setPosition(levelSpr->getContentSize() / 2);

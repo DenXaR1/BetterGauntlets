@@ -1,3 +1,4 @@
+#include "../../PlatformCompat.hpp"
 #include "GauntletCompletionPopup.hpp"
 #include "Geode/cocos/CCDirector.h"
 #include "Geode/cocos/actions/CCActionEase.h"
@@ -7,6 +8,7 @@
 #include <Geode/binding/RewardsPage.hpp>
 #include <Geode/modify/RewardUnlockLayer.hpp>
 
+#ifndef BG_NO_REWARD_UNLOCK_HOOK
 class $modify(GCPRewardUnlockLayer, RewardUnlockLayer) {
     void onClose(CCObject* sender) {
         log::debug("GCPRewardUnlockLayer::onClose - entered");
@@ -23,6 +25,7 @@ class $modify(GCPRewardUnlockLayer, RewardUnlockLayer) {
         }
     }
 };
+#endif
 
 namespace {
 
@@ -98,7 +101,9 @@ namespace {
     void playPlaqueSfx() {
         auto FMOD = FMODAudioEngine::get();
         auto sfx = FMOD->playEffect("unlockPath.ogg");
+#ifndef BG_LIMITED_BINDINGS
         FMOD->setChannelVolume(sfx, AudioTargetType::SFXChannel, FMOD->m_sfxVolume);
+#endif
     }
 
     template <typename T>

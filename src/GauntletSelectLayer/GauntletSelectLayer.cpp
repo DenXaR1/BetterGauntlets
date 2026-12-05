@@ -1,3 +1,4 @@
+#include "../PlatformCompat.hpp"
 #include "GauntletSelectLayer.hpp"
 #include "../APIs/GauntletManagerCache.hpp"
 #include "../CustomGauntlets/CustomGauntletLayer.hpp"
@@ -1492,7 +1493,9 @@ void BetterGauntletSelectLayer::dialogClosed(DialogLayer *layer) {
 
     auto FMOD = FMODAudioEngine::get();
     auto sfx = FMOD->playEffect("GR_doorSlam_sfx.mp3"_spr);
+#ifndef BG_LIMITED_BINDINGS
     FMOD->setChannelVolume(sfx, AudioTargetType::SFXChannel, FMOD->m_sfxVolume);
+#endif
 
     this->runAction(CCSequence::create(
         CCDelayTime::create(0.5f),
