@@ -189,4 +189,7 @@ std::string getGauntletInfoCredits(GauntletType gauntletType) {
             return credits;
         }
     }
+
+    // new gauntlet types (e.g. Duality, Paradox) fall back to the default text
+    return credits;
 }

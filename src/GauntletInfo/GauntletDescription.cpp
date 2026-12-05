@@ -186,4 +186,7 @@ std::string getGauntletInfo(GauntletType gauntletType) {
             return desc;
         }
     }
+
+    // new gauntlet types (e.g. Duality, Paradox) fall back to the default text
+    return desc;
 }

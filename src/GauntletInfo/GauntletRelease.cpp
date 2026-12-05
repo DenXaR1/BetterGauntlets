@@ -186,4 +186,7 @@ std::string getGauntletDate(GauntletType gauntletType) {
             return date;
         }
     }
+
+    // new gauntlet types (e.g. Duality, Paradox) fall back to the default text
+    return date;
 }
