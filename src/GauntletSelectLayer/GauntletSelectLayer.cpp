@@ -14,6 +14,7 @@
 #include <string>
 #include <Geode/utils/web.hpp>
 #include <Geode/Loader.hpp>
+
 #include <Geode/binding/DialogObject.hpp>
 #include <Geode/ui/Layout.hpp>
 #include <Geode/ui/SimpleAxisLayout.hpp>
@@ -591,7 +592,7 @@ void BetterGauntletSelectLayer::setupScrollMode() {
     m_customScrollLayer->ignoreAnchorPointForPosition(false);
     this->addChild(m_customScrollLayer);
 
-    m_customScrollBar = alpha::ui::AdvancedScrollBar::create(m_customScrollLayer, alpha::ui::ScrollOrientation::HORIZONTAL);
+    m_customScrollBar = alpha::ui::AdvancedScrollBar::create(m_customScrollLayer, alpha::ui::ScrollOrientation::Horizontal);
     m_customScrollBar->setPosition({winSize.width / 2, m_customScrollLayer->getPositionY() - 126});
     m_customScrollBar->setContentSize({12, winSize.height + 125});
     m_customScrollBar->setID("gauntlet-scrollbar"_spr);
@@ -1097,7 +1098,7 @@ void BetterGauntletSelectLayer::populateCustomList(std::vector<CustomGauntletDat
     if (container->getChildrenCount() > 4) {
         auto scrollBar = alpha::ui::AdvancedScrollBar::create(
             scrollLayer,
-            alpha::ui::ScrollOrientation::HORIZONTAL
+            alpha::ui::ScrollOrientation::Horizontal
         );
         scrollBar->setPosition({winSize.width / 2, scrollLayer->getPositionY() - 126});
         scrollBar->setContentSize({12, winSize.height + 125});
