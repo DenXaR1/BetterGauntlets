@@ -12,3 +12,8 @@
 #if defined(GEODE_IS_IOS)
     #define BG_NO_REWARD_UNLOCK_HOOK 1
 #endif
+
+// iOS: CCSpritePlus::getFollower() has no address in the bindings
+#if defined(GEODE_IS_IOS)
+    #define BG_NO_SPRITE_FOLLOWER 1
+#endif

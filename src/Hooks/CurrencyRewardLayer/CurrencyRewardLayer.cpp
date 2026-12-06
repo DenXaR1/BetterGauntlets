@@ -112,9 +112,11 @@ void GRCurrencyRewardLayer::update(float dt) {
 
       float targetScale = gauntletCurrencyTargetScale(sprite);
       sprite->setScale(targetScale);
+#ifndef BG_NO_SPRITE_FOLLOWER
       if (auto follower = sprite->getFollower()) {
         follower->setScale(targetScale);
       }
+#endif
       if (sprite->m_particleSystem) {
         sprite->m_particleSystem->setScale(targetScale);
       }
@@ -239,10 +241,12 @@ void GRCurrencyRewardLayer::restyleForGauntletReward(CurrencyRewardLayer *layer)
     float targetScale = gauntletCurrencyTargetScale(sprite);
     sprite->setScale(targetScale);
 
+#ifndef BG_NO_SPRITE_FOLLOWER
     if (auto follower = sprite->getFollower()) {
       follower->stopAllActions();
       follower->setScale(targetScale);
     }
+#endif
     if (sprite->m_particleSystem) {
       sprite->m_particleSystem->stopAllActions();
       sprite->m_particleSystem->setScale(targetScale);
